@@ -524,13 +524,13 @@ class InfoBarTunerState(object):
 						self.entries[id] = win
 					else:
 						if id in self.entries:
-							del self.entries[id]
+							self.session.deleteDialog(self.entries.pop(id))  # close, a dropped window would stay on screen
 
 			# Close all not touched next windows
 			if nextwins:
 				for id in nextwins:
 					if id in self.entries:
-						del self.entries[id]
+						self.session.deleteDialog(self.entries.pop(id))
 
 	def show(self, autohide=False, forceshow=False):
 		print("IBTS show")
@@ -634,8 +634,7 @@ class InfoBarTunerState(object):
 						win.updateType(FINISHED)
 						win.updateTimes(begin, end, endless)
 						win.update()
-						#TEST
-						del self.entries[id]
+						# keep it as FINISHED: the finished-timeout closes it; dropping it here left it on screen forever
 						self.updateRecordTimer()
 				elif win.type == STREAM:
 					if config.infobartunerstate.show_streams.value:
