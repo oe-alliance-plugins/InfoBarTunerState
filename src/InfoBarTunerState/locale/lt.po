@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: InfoBarTunerState\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-04-08 10:12+0200\n"
+"POT-Creation-Date: 2026-12-26 00:19+0100\n"
 "PO-Revision-Date: 2022-03-20 11:50+0100\n"
 "Last-Translator: Mr.Servo <mrservo via GitHub.com>\n"
 "Language-Team: \n"
@@ -21,406 +21,475 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Poedit-SearchPath-0: .../enigma2-plugins/infobartunerstate\n"
 
-#: ../plugin.py:45
-msgid ""
-"  (C) 2012 by betonme @ IHAD \n"
-"\n"
-msgstr ""
-
-#: ../plugin.py:46
-msgid "  If You like this plugin and want to support it,\n"
-msgstr ""
-
-#: ../plugin.py:50
-msgid "  SUPPORT: "
-msgstr ""
-
-#: ../plugin.py:49
-msgid ""
-"  Thanks a lot ! \n"
-"  PayPal: "
-msgstr ""
-
-#: ../plugin.py:48
-msgid ""
-"  feel free to donate via PayPal. \n"
-"\n"
-msgstr ""
-
-#: ../plugin.py:47
-msgid "  or if just want to say ''thanks'',\n"
-msgstr ""
-
-#: ../InfoBarTunerState.py:1170
-#, python-format
-msgid "%d"
-msgstr "%d"
-
-#: ../InfoBarTunerState.py:1220
-#, python-format
-msgid "%d %%"
-msgstr "%d %%"
-
-#: ../InfoBarTunerState.py:1255
 #, python-format
 msgid "%d GB"
 msgstr "%d GB"
 
-#: ../InfoBarTunerState.py:1251
 #, python-format
 msgid "%d MB"
 msgstr "%d MB"
 
-#: ../InfoBarTunerState.py:1183 ../InfoBarTunerState.py:1190
-#: ../InfoBarTunerState.py:1198 ../InfoBarTunerState.py:1201
-#: ../InfoBarTunerState.py:1216
 #, python-format
 msgid "%d Min"
 msgstr "%d min"
 
-#: ../InfoBarTunerState.py:1030 ../InfoBarTunerState.py:1031
-msgid "-"
-msgstr "-"
-
-#: ../plugin.py:97
 msgid "-    HH:MM"
 msgstr "-    HH:MM"
 
-#: ../IBTSConfiguration.py:55
+msgid "About InfoBarTunerState"
+msgstr ""
+
 #, fuzzy
 msgid "Add Setup to extension menu"
 msgstr "Rodyti tarp plėtinių meniu"
 
-#: ../IBTSConfiguration.py:54
 #, fuzzy
 msgid "Add Show to extension menu"
 msgstr "Rodyti tarp plėtinių meniu"
 
-#: ../IBTSConfiguration.py:86
+msgid "Add an entry to the extensions menu that opens these settings."
+msgstr ""
+
+msgid "Add an entry to the extensions menu that shows the list."
+msgstr ""
+
+msgid "Also show the list with the infobar of the movie player."
+msgstr ""
+
+#, python-format
+msgid "Author: %s, contributors: %s"
+msgstr ""
+
 msgid "Background transparency"
 msgstr "Fono skaidrumas"
 
-#: ../plugin.py:68
 msgid "Begin"
 msgstr "Pradžia"
 
-#: ../plugin.py:63
+msgid "Begin / End"
+msgstr ""
+
+msgid "Change the space before the first column."
+msgstr ""
+
+msgid "Change the space between the columns."
+msgstr ""
+
 msgid "Channel Name"
 msgstr "Kanalo pavadinimas"
 
-#: ../plugin.py:62
 msgid "Channel Number"
 msgstr "Kanalo numeris"
 
-#: ../IBTSConfiguration.py:39
-msgid "Configuration"
-msgstr "Konfigūracija"
+msgid "Close"
+msgstr ""
 
-#: ../plugin.py:86
+msgid "Content"
+msgstr ""
+
 msgid "DD.MM HH:MM"
 msgstr "MM.DD HH:MM"
 
-#: ../plugin.py:87
 msgid "DD.MM. HH:MM"
 msgstr "DD.MM. HH:MM"
 
-#: ../plugin.py:89
 msgid "DD.MM.YYYY HH:MM"
 msgstr "YYYY.MM.DD HH:MM"
 
-#: ../plugin.py:73
 msgid "Destination"
 msgstr "Paskirtis"
 
-#: ../plugin.py:76
 msgid "Destination / Client"
 msgstr "Paskirtis / klientas"
 
-#: ../plugin.py:70
+msgid "Display"
+msgstr ""
+
 msgid "Duration"
 msgstr "Trukmė"
 
-#: ../IBTSConfiguration.py:53
 msgid "Enable InfoBarTunerState"
 msgstr "Įjungti InfoBarTunerState"
 
-#: ../plugin.py:69
 msgid "End"
 msgstr "Pabaiga"
 
-#: ../plugin.py:104
-#, fuzzy
-msgid "End record"
-msgstr "Įrašas"
+msgid "End only"
+msgstr ""
 
-#: ../IBTSConfiguration.py:72
+msgid "Events"
+msgstr ""
+
 #, python-format
 msgid "Field %d content"
 msgstr "Lauko %d turinys"
 
-#: ../IBTSConfiguration.py:74
 #, fuzzy, python-format
 msgid "Field %d width"
 msgstr "Lauko %d turinys"
 
-#: ../plugin.py:79
+msgid "Field widths"
+msgstr ""
+
+msgid "Fields"
+msgstr ""
+
 msgid "File Size"
 msgstr "Failo dydis"
 
-#: ../InfoBarTunerState.py:1158
 msgid "Finished"
 msgstr "Baigta"
 
-#: ../plugin.py:80
+msgid "Finished recordings and streams disappear after this time. With 0 they stay in the list."
+msgstr ""
+
+msgid "Finished recordings and streams that stay in the list. With 0 they disappear at once."
+msgstr ""
+
+msgid "Fixed width of this column in pixels. With 0 the column is as wide as its longest text. Not used for the icon, the picon and the progress bar."
+msgstr ""
+
+msgid "Format of the end time."
+msgstr ""
+
+msgid "Format of the start time."
+msgstr ""
+
 msgid "Free Space"
 msgstr "Laisva vieta"
 
-#: ../plugin.py:85
+msgid "Free space on the right side of the screen."
+msgstr ""
+
 msgid "HH:MM"
 msgstr "HH:MM"
 
-#: ../plugin.py:91
 msgid "HH:MM DD.MM"
 msgstr "HH:MM MM.DD"
 
-#: ../plugin.py:93
 msgid "HH:MM DD.MM.YYYY"
 msgstr "HH:MM YYYY.MM.DD"
 
-#: ../plugin.py:92
 msgid "HH:MM MM/DD"
 msgstr "HH:MM MM.DD"
 
-#: ../plugin.py:94
 msgid "HH:MM YYYY/MM/DD"
 msgstr "HH:MM YYYY.MM.DD"
 
-#: ../IBTSConfiguration.py:78
 #, fuzzy
 msgid "Horizontal offset left in pixel"
 msgstr "Horizontalus poslinkis pikseliais"
 
-#: ../IBTSConfiguration.py:79
 #, fuzzy
 msgid "Horizontal offset right in pixel"
 msgstr "Horizontalus poslinkis pikseliais"
 
-#: ../plugin.py:38
+msgid "Info"
+msgstr ""
+
 #, fuzzy
 msgid "InfoBarTunerState"
 msgstr "Imtuvo stovis infojuostoje"
 
-#: ../plugin.py:40
 #, fuzzy
 msgid "InfoBarTunerState Setup"
 msgstr "Imtuvo stovis infojuostoje"
 
-#: ../plugin.py:235
+msgid "InfoBarTunerState configuration"
+msgstr ""
+
 msgid "InfoBarTunerState is disabled"
 msgstr "Imtuvo stovis infojuostoje išjungtas"
 
-#: ../IBTSConfiguration.py:92
 msgid "Infobar timeout"
 msgstr "Infojuosta išsijungs po"
 
-#: ../IBTSConfiguration.py:85
+msgid "It also appears for a moment when a recording or a stream starts or ends."
+msgstr ""
+
+msgid "Keep the space of the progress bar when no row has one."
+msgstr ""
+
+msgid "Layout"
+msgstr ""
+
+#, python-format
+msgid "License: %s"
+msgstr ""
+
 msgid "List goes up"
 msgstr ""
 
-#: ../plugin.py:88
+msgid "Live TV"
+msgstr ""
+
 msgid "MM/DD HH:MM"
 msgstr "MM.DD HH:MM"
 
-#: ../IBTSConfiguration.py:62
+msgid "Move the list down, or up with a negative value."
+msgstr ""
+
+msgid "Move the list to the right, or to the left with a negative value."
+msgstr ""
+
 msgid "MoviePlayer integration"
 msgstr "Integruoti į filmų grotuvą"
 
-#: ../plugin.py:64
 msgid "Name"
 msgstr "Pavadinimas"
 
-#: ../plugin.py:81
 msgid "None"
 msgstr "Joks"
 
-#: ../InfoBarTunerState.py:742
 msgid "Nothing running"
 msgstr "Niekas neveikia"
 
-#: ../IBTSConfiguration.py:66
 #, fuzzy
 msgid "Number of finished recordings in list"
 msgstr "Baigtų įrašų skaičius sąraše"
 
-#: ../IBTSConfiguration.py:65
 #, fuzzy
 msgid "Number of pending recordings in list"
 msgstr "Baigtų įrašų skaičius sąraše"
 
-#: ../IBTSConfiguration.py:67
 #, fuzzy
 msgid "Number of seconds for displaying finished recordings"
 msgstr "Kiek sekundžių rodyti baigto įrašo pranešimą"
 
-#: ../IBTSConfiguration.py:131
+msgid "Number of the next timers in the list. With 0 no timers are shown."
+msgstr ""
+
 msgid "Only one Graphical Progress field allowed:"
 msgstr "Leidžiamas tik vienas grafinio progreso laukas:"
 
-#: ../IBTSConfiguration.py:126
 msgid "Only one Icon field allowed:"
 msgstr "Leidžiamas tik vienas piktogramos laukas:"
 
-#: ../IBTSConfiguration.py:123
 #, fuzzy
 msgid "Only one Name field allowed:"
 msgstr "Leidžiamas tik vienas piktogramos laukas:"
 
-#: ../IBTSConfiguration.py:87
+msgid "Only one Picon field allowed:"
+msgstr ""
+
+msgid "Only show timers that start within this number of hours. With 0 there is no limit."
+msgstr ""
+
 #, fuzzy
 msgid "Overwrite Infobar timeout"
 msgstr "Infojuosta išsijungs po"
 
-#: ../IBTSConfiguration.py:84
+msgid "Pending recordings of the next hours"
+msgstr ""
+
+msgid "PiP"
+msgstr ""
+
+msgid "Picon"
+msgstr ""
+
 msgid "Placeholder for Progressbar"
 msgstr ""
 
-#: ../plugin.py:106
-msgid "Prepare / Start / End record"
-msgstr ""
-
-#: ../plugin.py:102
-msgid "Prepare record"
-msgstr ""
-
-#: ../InfoBarTunerState.py:1154
 msgid "Record"
 msgstr "Įrašas"
 
-#: ../plugin.py:39
+msgid "Recording"
+msgstr ""
+
+msgid "Recording finished"
+msgstr ""
+
+msgid "Recordings"
+msgstr ""
+
+msgid "Reverse the order of the rows."
+msgstr ""
+
+msgid "Seconds until the list disappears when the infobar is not open. With 0 the timeout of the infobar is used."
+msgstr ""
+
+msgid "Select what is shown in this column."
+msgstr ""
+
+msgid "Select whether the list appears at the start, at the end or both."
+msgstr ""
+
+msgid "Settings of the receiver"
+msgstr ""
+
 #, fuzzy
 msgid "Show InfoBarTunerState"
 msgstr "Roryti infojuostoje imtuvo stovį"
 
-#: ../IBTSConfiguration.py:93
 msgid "Show Message when Recording starts"
 msgstr "Rodyti žinutę, kad prasideda įrašymas"
 
-#: ../IBTSConfiguration.py:57
+msgid "Show a message of the receiver when a recording starts. This is a setting of the receiver."
+msgstr ""
+
 msgid "Show and hide with InfoBar"
 msgstr "Rodyti ir slėpti su infojuosta"
 
-#: ../IBTSConfiguration.py:58
+msgid "Show information about the plugin"
+msgstr ""
+
+msgid "Show it by hand: extensions menu, 'Show InfoBarTunerState'."
+msgstr ""
+
+msgid "Show live TV"
+msgstr ""
+
 msgid "Show on events"
 msgstr "Rodyti įvykiams"
 
-#: ../IBTSConfiguration.py:60
+msgid "Show picture in picture"
+msgstr ""
+
+msgid "Show recordings, streams and timers in a list next to the infobar."
+msgstr ""
+
 #, fuzzy
 msgid "Show streams"
 msgstr "Srautas"
 
-#: ../plugin.py:105
-msgid "Start / End record"
+msgid "Show the clients that are streaming from this receiver."
 msgstr ""
 
-#: ../plugin.py:103
-msgid "Start record"
+msgid "Show the current service and its tuner in a row of its own."
 msgstr ""
 
-#: ../InfoBarTunerState.py:1156
+msgid "Show the list for a moment when a recording or a stream starts or ends."
+msgstr ""
+
+msgid "Show the list without the dark background."
+msgstr ""
+
+msgid "Show the service in the small picture and its tuner in a row of its own."
+msgstr ""
+
+#, python-format
+msgid "Shown: %s"
+msgstr ""
+
+msgid "Shows recordings, streams and timers next to the infobar"
+msgstr ""
+
+#, python-format
+msgid "Source code: %s"
+msgstr ""
+
+msgid "Start and end"
+msgstr ""
+
+msgid "Start only"
+msgstr ""
+
 msgid "Stream"
 msgstr "Srautas"
 
-#: ../plugin.py:74
 msgid "Stream Client"
 msgstr "Srauto klientas"
 
-#: ../plugin.py:75
 msgid "Stream Client with Port"
 msgstr "Srauto klientas ir prievadas"
 
-#: ../IBTSConfiguration.py:81
+msgid "Stream finished"
+msgstr ""
+
+msgid "Streams"
+msgstr ""
+
 msgid "Text padding offset in pixel"
 msgstr "Teksto užpildymo poslinkis pikseliais"
 
-#: ../IBTSConfiguration.py:82
 msgid "Text spacing offset in pixel"
 msgstr "Teksto tarpų poslinkis pikseliais"
 
-#: ../plugin.py:67
+msgid "The list appears and disappears together with the infobar."
+msgstr ""
+
+msgid "The list appears together with the infobar."
+msgstr ""
+
+msgid "The name is only as wide as its text. When disabled, the list always uses the whole width of the screen."
+msgstr ""
+
+msgid "The plugin is disabled."
+msgstr ""
+
 msgid "Time Elapsed"
 msgstr "Praėjo laiko"
 
-#: ../plugin.py:66
 msgid "Time Left"
 msgstr "Liko laiko"
 
-#: ../plugin.py:65
 msgid "Time Left / Duration"
 msgstr "Liko laiko / Trukmė"
 
-#: ../IBTSConfiguration.py:63
 #, fuzzy
 msgid "Time format begin"
 msgstr "Laiko formatas"
 
-#: ../IBTSConfiguration.py:64
 #, fuzzy
 msgid "Time format end"
 msgstr "Laiko formatas"
 
-#: ../plugin.py:71
+msgid "Time until the infobar disappears. This is a setting of the receiver."
+msgstr ""
+
+msgid "Timer"
+msgstr ""
+
 msgid "Timer Progress (Graphical)"
 msgstr "Laikmačio eiga (grafinė)"
 
-#: ../plugin.py:72
 msgid "Timer Progress (Text)"
 msgstr "Laikmačio eiga (tekstinė)"
 
-#: ../plugin.py:60
+msgid "Timers"
+msgstr ""
+
+msgid "To show it by hand, add it to the extensions menu in the settings."
+msgstr ""
+
 msgid "Tuner"
 msgstr "Imtuvas"
 
-#: ../skin_FHD.xml ../skin_HD.xml
 #, fuzzy
 msgid "Tuner State"
 msgstr "Imtuvo stovis infojuostoje"
 
-#: ../plugin.py:61
 msgid "Tuner Type"
 msgstr "Imtuvo tipas"
 
-#: ../plugin.py:58
 msgid "Type (Icon)"
 msgstr "Tipas (piktograma)"
 
-#: ../plugin.py:59
 msgid "Type (Text)"
 msgstr "Tipas (tekstas)"
 
-#: ../IBTSConfiguration.py:47
-msgid "Usage"
-msgstr "Naudojimas"
+#, python-format
+msgid "VPS plugin: %s"
+msgstr ""
 
-#: ../IBTSConfiguration.py:83
 msgid "Variable field width"
 msgstr ""
 
-#: ../IBTSConfiguration.py:80
 msgid "Vertical offset in pixel"
 msgstr "Vertikalus poslinkis pikseliais"
 
-#: ../plugin.py:95
 msgid "WD DD.MM. HH:MM"
 msgstr "MM.DD HH:MM"
 
-#: ../plugin.py:96
 msgid "WD, DD.MM. HH:MM"
 msgstr "MM.DD HH:MM"
 
-#: ../plugin.py:90
 msgid "YYYY/MM/DD HH:MM"
 msgstr "YYYY.MM.DD HH:MM"
 
-#: ../plugin.py:181
-msgid "configuration"
-msgstr "konfigūracija"
+msgid "installed"
+msgstr ""
+
+msgid "not installed"
+msgstr ""

@@ -1,156 +1,96 @@
-# -*- coding: utf-8 -*-
-#######################################################################
-#
-#    InfoBar Tuner State for Enigma-2
-#    Coded by betonme (c) 2011 <glaserfrank(at)gmail.com>
-#    Support: http://www.i-have-a-dreambox.com/wbb2/thread.php?threadid=162629
-#
-#    This program is free software; you can redistribute it and/or
-#    modify it under the terms of the GNU General Public License
-#    as published by the Free Software Foundation; either version 2
-#    of the License, or (at your option) any later version.
-#
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#######################################################################
+# InfoBar Tuner State for Enigma2, (c) 2011 betonme and contributors
+# License: GPLv2 or later, see the file LICENSE
 
-# for localized messages
-from . import _
-
-# Config
-from Components.config import config, ConfigYesNo, ConfigSelectionNumber, ConfigSubsection, ConfigSelection, ConfigNothing, ConfigEnableDisable
-
-# Plugin
+from Components.config import ConfigEnableDisable, ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigYesNo, config
+from Components.PluginComponent import plugins
 from Plugins.Plugin import PluginDescriptor
 
-# MessageBox
-from Screens.MessageBox import MessageBox
+from . import _
 
-# Plugin internal
-from .IBTSConfiguration import InfoBarTunerStateConfiguration
-from .InfoBarTunerState import InfoBarTunerState
+# Only the settings and the menu entries are loaded with this file. The modules of the plugin are imported when they are
+# needed: the monitor when the plugin is enabled, the windows, the settings and the information screen when they are opened.
 
-
-# Contants
-NAME = _("InfoBarTunerState")
-IBTSSHOW = _("Show InfoBarTunerState")
-IBTSSETUP = _("InfoBarTunerState Setup")
-VERSION = "1.1.3"
-SUPPORT = "http://bit.ly/ibtsihad"
-DONATE = "http://bit.ly/ibtspaypal"
-ABOUT = "\n  " + NAME + " " + VERSION + "\n\n" \
-    + _("  (C) 2012 by betonme @ IHAD \n\n") \
-    + _("  If You like this plugin and want to support it,\n") \
-    + _("  or if just want to say ''thanks'',\n") \
-    + _("  feel free to donate via PayPal. \n\n") \
-    + _("  Thanks a lot ! \n  PayPal: ") + DONATE + "\n" \
-    + _("  SUPPORT: ") + SUPPORT
-
-# Globals
-gInfoBarTunerState = None
-
-
-# Config choices
-field_choices = [
-    ("TypeIcon", _("Type (Icon)")),
-    ("TypeText", _("Type (Text)")),
-    ("Tuner", _("Tuner")),
-    ("TunerType", _("Tuner Type")),
-    ("Number", _("Channel Number")),
-    ("Channel", _("Channel Name")),
-    ("Name", _("Name")),
-    ("TimeLeftDuration", _("Time Left / Duration")),
-    ("TimeLeft", _("Time Left")),
-    ("TimeElapsed", _("Time Elapsed")),
-    ("Begin", _("Begin")),
-    ("End", _("End")),
-    ("Duration", _("Duration")),
-    ("TimerProgressGraphical", _("Timer Progress (Graphical)")),  # TODO howto do for file streams
-    ("TimerProgressText", _("Timer Progress (Text)")),  # TODO howto do for file streams
-    ("TimerDestination", _("Destination")),  # TODO howto do for file streams
-    ("StreamClient", _("Stream Client")),
-    ("StreamClientPort", _("Stream Client with Port")),
-    ("DestinationStreamClient", _("Destination / Client")),
-    # Throughput
-    # Overall transfer
-    ("FileSize", _("File Size")),
-    ("FreeSpace", _("Free Space")),
-    ("None", _("None")),
+FIELD_CHOICES = [
+	("TypeIcon", _("Type (Icon)")),
+	("TypeText", _("Type (Text)")),
+	("Picon", _("Picon")),
+	("Tuner", _("Tuner")),
+	("TunerType", _("Tuner Type")),
+	("Number", _("Channel Number")),
+	("Channel", _("Channel Name")),
+	("Name", _("Name")),
+	("TimeLeftDuration", _("Time Left / Duration")),
+	("TimeLeft", _("Time Left")),
+	("TimeElapsed", _("Time Elapsed")),
+	("Begin", _("Begin")),
+	("End", _("End")),
+	("BeginEnd", _("Begin / End")),
+	("Duration", _("Duration")),
+	("TimerProgressGraphical", _("Timer Progress (Graphical)")),
+	("TimerProgressText", _("Timer Progress (Text)")),
+	("TimerDestination", _("Destination")),
+	("StreamClient", _("Stream Client")),
+	("StreamClientPort", _("Stream Client with Port")),
+	("DestinationStreamClient", _("Destination / Client")),
+	("FileSize", _("File Size")),
+	("FreeSpace", _("Free Space")),
+	("None", _("None"))
 ]
-
-date_choices = [
-    ("%H:%M", _("HH:MM")),
-    ("%d.%m %H:%M", _("DD.MM HH:MM")),
-    ("%d.%m. %H:%M", _("DD.MM. HH:MM")),
-    ("%m/%d %H:%M", _("MM/DD HH:MM")),
-    ("%d.%m.%Y %H:%M", _("DD.MM.YYYY HH:MM")),
-    ("%Y/%m/%d %H:%M", _("YYYY/MM/DD HH:MM")),
-    ("%H:%M %d.%m", _("HH:MM DD.MM")),
-    ("%H:%M %m/%d", _("HH:MM MM/DD")),
-    ("%H:%M %d.%m.%Y", _("HH:MM DD.MM.YYYY")),
-    ("%H:%M %Y/%m/%d", _("HH:MM YYYY/MM/DD")),
-    ("%a %d.%m. %H:%M", _("WD DD.MM. HH:MM")),
-    ("%a, %d.%m. %H:%M", _("WD, DD.MM. HH:MM")),
-    ("-    %H:%M", _("-    HH:MM")),
+DATE_CHOICES = [
+	("%H:%M", _("HH:MM")),
+	("%d.%m %H:%M", _("DD.MM HH:MM")),
+	("%d.%m. %H:%M", _("DD.MM. HH:MM")),
+	("%m/%d %H:%M", _("MM/DD HH:MM")),
+	("%d.%m.%Y %H:%M", _("DD.MM.YYYY HH:MM")),
+	("%Y/%m/%d %H:%M", _("YYYY/MM/DD HH:MM")),
+	("%H:%M %d.%m", _("HH:MM DD.MM")),
+	("%H:%M %m/%d", _("HH:MM MM/DD")),
+	("%H:%M %d.%m.%Y", _("HH:MM DD.MM.YYYY")),
+	("%H:%M %Y/%m/%d", _("HH:MM YYYY/MM/DD")),
+	("%a %d.%m. %H:%M", _("WD DD.MM. HH:MM")),
+	("%a, %d.%m. %H:%M", _("WD, DD.MM. HH:MM")),
+	("-    %H:%M", _("-    HH:MM"))
 ]
-
-# TODO New Config Show on timer prepare Event
-event_choices = [
-    ("prepare", _("Prepare record")),
-    ("start", _("Start record")),
-    ("end", _("End record")),
-    ("startend", _("Start / End record")),
-    ("preparestartend", _("Prepare / Start / End record")),
+EVENT_CHOICES = [
+	("startend", _("Start and end")),
+	("start", _("Start only")),
+	("end", _("End only"))
 ]
-#config.infobartunerstate.show_on_events            = ConfigSelection(default = "%H:%M", choices = event_choices)
+FIELD_DEFAULTS = {
+	"a": "TypeIcon",
+	"b": "Tuner",
+	"c": "Number",
+	"d": "Channel",
+	"e": "Name",
+	"f": "TimerProgressGraphical",
+	"g": "TimeLeftDuration",
+	"h": "StreamClient",
+	"i": "None",
+	"j": "None"
+}
 
-# Config options
 config.infobartunerstate = ConfigSubsection()
-
-config.infobartunerstate.about = ConfigNothing()
 config.infobartunerstate.enabled = ConfigEnableDisable(default=True)
 config.infobartunerstate.extensions_menu_show = ConfigYesNo(default=True)
 config.infobartunerstate.extensions_menu_setup = ConfigYesNo(default=False)
-#config.infobartunerstate.popup_time               = ConfigSelectionNumber(0, 10, 1, default = 5)
-
 config.infobartunerstate.show_infobar = ConfigYesNo(default=True)
-config.infobartunerstate.show_events = ConfigYesNo(default=True)  # TODO Show on start, end, start/end
+config.infobartunerstate.show_events = ConfigYesNo(default=True)
+config.infobartunerstate.event_types = ConfigSelection(default="startend", choices=EVENT_CHOICES)
 config.infobartunerstate.show_streams = ConfigYesNo(default=True)
-config.infobartunerstate.show_overwrite = ConfigYesNo(default=False)		# Show with MoviePlayer only is actually not possible
-
-config.infobartunerstate.time_format_begin = ConfigSelection(default="%H:%M", choices=date_choices)
-config.infobartunerstate.time_format_end = ConfigSelection(default="%H:%M", choices=date_choices)
+config.infobartunerstate.show_live = ConfigYesNo(default=False)
+config.infobartunerstate.show_pip = ConfigYesNo(default=False)
+config.infobartunerstate.show_overwrite = ConfigYesNo(default=False)
+config.infobartunerstate.time_format_begin = ConfigSelection(default="%H:%M", choices=DATE_CHOICES)
+config.infobartunerstate.time_format_end = ConfigSelection(default="%H:%M", choices=DATE_CHOICES)
 config.infobartunerstate.number_pending_records = ConfigSelectionNumber(0, 10, 1, default=1)
+config.infobartunerstate.pending_hours = ConfigSelectionNumber(0, 168, 1, default=0)
 config.infobartunerstate.number_finished_records = ConfigSelectionNumber(0, 10, 1, default=5)
 config.infobartunerstate.timeout_finished_records = ConfigSelectionNumber(0, 600, 10, default=60)
-
 config.infobartunerstate.fields = ConfigSubsection()
-config.infobartunerstate.fields.a = ConfigSelection(default="TypeIcon", choices=field_choices)
-config.infobartunerstate.fields.b = ConfigSelection(default="Tuner", choices=field_choices)
-config.infobartunerstate.fields.c = ConfigSelection(default="Number", choices=field_choices)
-config.infobartunerstate.fields.d = ConfigSelection(default="Channel", choices=field_choices)
-config.infobartunerstate.fields.e = ConfigSelection(default="Name", choices=field_choices)
-config.infobartunerstate.fields.f = ConfigSelection(default="TimerProgressGraphical", choices=field_choices)
-config.infobartunerstate.fields.g = ConfigSelection(default="TimeLeftDuration", choices=field_choices)
-config.infobartunerstate.fields.h = ConfigSelection(default="StreamClient", choices=field_choices)
-config.infobartunerstate.fields.i = ConfigSelection(default="None", choices=field_choices)
-config.infobartunerstate.fields.j = ConfigSelection(default="None", choices=field_choices)
-
 config.infobartunerstate.fieldswidth = ConfigSubsection()
-config.infobartunerstate.fieldswidth.a = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.b = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.c = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.d = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.e = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.f = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.g = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.h = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.i = ConfigSelectionNumber(0, 1000, 1, default=0)
-config.infobartunerstate.fieldswidth.j = ConfigSelectionNumber(0, 1000, 1, default=0)
-
+for key, default in FIELD_DEFAULTS.items():
+	setattr(config.infobartunerstate.fields, key, ConfigSelection(default=default, choices=FIELD_CHOICES))
+	setattr(config.infobartunerstate.fieldswidth, key, ConfigSelectionNumber(0, 1000, 1, default=0))
 config.infobartunerstate.offset_horizontal = ConfigSelectionNumber(-1000, 1000, 1, default=0)
 config.infobartunerstate.offset_vertical = ConfigSelectionNumber(-1000, 1000, 1, default=0)
 config.infobartunerstate.offset_padding = ConfigSelectionNumber(-1000, 1000, 1, default=0)
@@ -158,78 +98,90 @@ config.infobartunerstate.offset_spacing = ConfigSelectionNumber(-1000, 1000, 1, 
 config.infobartunerstate.offset_rightside = ConfigSelectionNumber(-1000, 1000, 1, default=0)
 config.infobartunerstate.placeholder_pogressbar = ConfigYesNo(default=True)
 config.infobartunerstate.variable_field_width = ConfigYesNo(default=True)
-# MAYBE provide different sorting types / options
 config.infobartunerstate.list_goesup = ConfigYesNo(default=False)
 config.infobartunerstate.infobar_timeout = ConfigSelectionNumber(0, 100, 1, default=0)
-
 config.infobartunerstate.background_transparency = ConfigYesNo(default=False)
 
 
-#######################################################
-# Plugin main function
-def Plugins(**kwargs):
-    descriptors = []
+class TunerStateControl:
+	"""Starts and stops the monitor and keeps the extensions menu in step with the settings."""
 
-    if config.infobartunerstate.enabled.value:
-        # SessionStart
-        descriptors.append(PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, fnc=start, needsRestart=False))
-        if config.infobartunerstate.extensions_menu_show.value:
-            descriptors.append(PluginDescriptor(name=IBTSSHOW, description=IBTSSHOW, where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=show, needsRestart=False))
-        if config.infobartunerstate.extensions_menu_setup.value:
-            descriptors.append(PluginDescriptor(name=IBTSSETUP, description=IBTSSETUP, where=PluginDescriptor.WHERE_EXTENSIONSMENU, fnc=setup, needsRestart=False))
+	def __init__(self):
+		self.session = None
+		self.monitor = None
 
-    descriptors.append(PluginDescriptor(name=NAME, description=NAME + " " + _("configuration"), where=PluginDescriptor.WHERE_PLUGINMENU, fnc=setup, needsRestart=False, icon="plugin.png"))
+	def start(self, session):
+		self.session = session
+		self.applySettings()
 
-    return descriptors
+	def applySettings(self, *args):  # Also the callback of the settings: Setup returns True when all menus are closed.
+		if config.infobartunerstate.enabled.value:
+			if self.monitor is None:
+				from .monitor import TunerMonitor  # Not loaded while the plugin is disabled.
+				self.monitor = TunerMonitor(self.session)
+			self.monitor.applySettings()
+		elif self.monitor:
+			self.monitor.close()
+			self.monitor = None
+		self.updateExtensions()
+
+	def extensions(self):
+		enabled = config.infobartunerstate.enabled.value
+		return (
+			(enabled and config.infobartunerstate.extensions_menu_show.value, _("Show InfoBarTunerState"), show),
+			(enabled and config.infobartunerstate.extensions_menu_setup.value, _("InfoBarTunerState Setup"), setupExtension)
+		)
+
+	def extensionDescriptor(self, name, function):
+		return PluginDescriptor(name=name, description=name, where=PluginDescriptor.WHERE_EXTENSIONSMENU, needsRestart=False, fnc=function)
+
+	def updateExtensions(self):
+		for wanted, name, function in self.extensions():
+			present = [x for x in plugins.getPlugins(PluginDescriptor.WHERE_EXTENSIONSMENU) if x.name == name]
+			if wanted and not present:
+				plugins.addPlugin(self.extensionDescriptor(name, function))
+			elif not wanted:
+				for plugin in present:
+					plugins.removePlugin(plugin)
+
+	def show(self, session):
+		if self.monitor:
+			self.monitor.showManually()
+		else:
+			from Screens.MessageBox import MessageBox  # Only needed for this message.
+			session.open(MessageBox, _("InfoBarTunerState is disabled"), MessageBox.TYPE_INFO, 3)
+
+	def openSetup(self, session):
+		from .settings import InfoBarTunerStateSetup  # Only loaded when the settings are opened.
+		self.session = self.session or session
+		session.openWithCallback(self.applySettings, InfoBarTunerStateSetup)
 
 
-#######################################################
-# Plugin # Plugin configuration
-def setup(session, **kwargs):
-    print("InfoBarTunerState setup")
-    # TODO config
-    # Overwrite Skin Position
-    # Show Live TV Tuners PiP LiveStream FileStream
-    # alltime permanent display, needs an dynamic update service
-    # Always display at least Nothing running
-    # show free tuner with dvb-type
-    # Used disk size
-    # Event popup timeout
-    # Feldbreitenbegrenzung fuer Namen ...
-    # Streaming amount of data
-    # Display next x timers also if deactivated
-    try:
-        session.open(InfoBarTunerStateConfiguration)
-    except Exception as e:
-        print("InfoBarTunerStateMenu exception " + str(e))
+control = TunerStateControl()
 
 
-#######################################################
-# Sessionstart
-def start(reason, **kwargs):
-    print("InfoBarTunerState start")
-    if reason == 0:  # start
-        if "session" in kwargs:
-            if config.infobartunerstate.enabled.value:
-                global gInfoBarTunerState
-                session = kwargs["session"]
-                try:
-                    gInfoBarTunerState = InfoBarTunerState(session)
-                except Exception as e:
-                    print("InfoBarTunerState start exception " + str(e))
-    # Do not cleanup on session shutdown, it will break the movie player integration
+def start(reason, session=None, **kwargs):
+	# No clean-up at the end of the session, it would break the movie player integration.
+	if reason == 0 and session:
+		control.start(session)
 
 
-#######################################################
-# Extension Menu
 def show(session, **kwargs):
-    print("InfoBarTunerState show")
-    if gInfoBarTunerState:
-        try:
-            gInfoBarTunerState.show(True, forceshow=True)
-        except Exception as e:
-            print("InfoBarTunerState show exception " + str(e))
-    else:
-        # No InfoBarTunerState Instance running
-        print("InfoBarTunerState disabled")
-        session.open(MessageBox, _("InfoBarTunerState is disabled"), MessageBox.TYPE_INFO, 3)
+	control.show(session)
+
+
+def setup(session, **kwargs):
+	control.openSetup(session)
+
+
+def setupExtension(session, **kwargs):  # Enigma2 compares plugins by their function, so every entry needs its own one.
+	control.openSetup(session)
+
+
+def Plugins(**kwargs):
+	descriptors = [
+		PluginDescriptor(where=PluginDescriptor.WHERE_SESSIONSTART, needsRestart=False, fnc=start),
+		PluginDescriptor(name=_("InfoBarTunerState"), description=_("InfoBarTunerState configuration"), where=PluginDescriptor.WHERE_PLUGINMENU, needsRestart=False, icon="plugin.png", fnc=setup)
+	]
+	descriptors.extend([control.extensionDescriptor(name, function) for wanted, name, function in control.extensions() if wanted])
+	return descriptors
