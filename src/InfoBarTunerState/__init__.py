@@ -1,25 +1,31 @@
-# -*- coding: utf-8 -*-
+from gettext import bindtextdomain, dgettext, gettext, translation
+from os.path import join
+
 from Components.Language import language
-from Tools.Directories import resolveFilename, SCOPE_PLUGINS
-import gettext
+from Tools.Directories import SCOPE_PLUGINS, resolveFilename
 
 PluginLanguageDomain = "InfoBarTunerState"
-PluginLanguagePath = "Extensions/InfoBarTunerState/locale"
+PLUGINPATH = resolveFilename(SCOPE_PLUGINS, f"Extensions/{PluginLanguageDomain}/")
 
 
 def localeInit():
-    gettext.bindtextdomain(PluginLanguageDomain, resolveFilename(SCOPE_PLUGINS, PluginLanguagePath))
+	bindtextdomain(PluginLanguageDomain, join(PLUGINPATH, "locale"))
+
+
+def pluginCatalog():
+	# The plugin's own catalogue for the current language ({} without one); gettext caches the file.
+	return getattr(translation(PluginLanguageDomain, join(PLUGINPATH, "locale"), fallback=True), "_catalog", {})
 
 
 def _(txt):
-    if gettext.dgettext(PluginLanguageDomain, txt):
-        return gettext.dgettext(PluginLanguageDomain, txt)
-    else:
-        print("[%s] fallback to default translation for %s" % (PluginLanguageDomain, txt))
-        return gettext.gettext(txt)
+	t = dgettext(PluginLanguageDomain, txt)
+	if t == txt and txt not in pluginCatalog():
+		# Only strings the plugin does not translate fall back to enigma2's catalogue.
+		t = gettext(txt)
+	return t
 
 
 localeInit()
 language.addCallback(localeInit)
 
-__version__ = "1.1.3"
+__version__ = "2.0"

@@ -1,0 +1,19 @@
+<screen name="TunerState_v2" title="Tuner State" flags="wfNoBorder" position="0,100" size="2000,64" zPosition="5" padding="27" spacing="20" backgroundColor="#ff000000">
+	<!-- Old names of the attributes (alphatest, halign, noWrap): OpenViX does not know the new ones. -->
+	<widget name="Background" pixmap="{picpath}icons_wqhd/background.png" position="0,0" size="2560,64" zPosition="-1" alphatest="off" />
+	<!-- Icons: recording, stream, finished, information, live, unknown, timer, picture in picture, finished recording -->
+	<widget name="Type" pixmaps="{picpath}icons_wqhd/record.png,{picpath}icons_wqhd/stream.png,{picpath}icons_wqhd/finished.png,{picpath}icons_wqhd/info.png,{picpath}icons_wqhd/live.png,{picpath}icons_wqhd/unknown.png,{picpath}icons_wqhd/clock.png,{picpath}icons_wqhd/pip.png,{picpath}icons_wqhd/record_finished.png" position="0,0" size="48,48" zPosition="1" transparent="1" alphatest="blend" />
+	<widget name="picon" position="0,0" size="100,60" zPosition="1" transparent="1" alphatest="blend" scale="1" />
+	<widget name="Progress" pixmap="{picpath}icons_wqhd/progress.png" position="0,0" size="160,20" zPosition="1" borderWidth="2" borderColor="#000000" backgroundColor="#141415" transparent="1" />
+	<!-- noWrap="1" is needed for the calculation of the width -->
+	<widget name="Field0" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field1" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#bbbbbf" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field2" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field3" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#bbbbbf" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field4" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field5" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#bbbbbf" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field6" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field7" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#bbbbbf" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field8" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#ffffff" backgroundColor="#141415" transparent="1" zPosition="1" />
+	<widget name="Field9" position="0,0" size="10,64" font="Regular;44" noWrap="1" halign="left" valign="center" foregroundColor="#bbbbbf" backgroundColor="#141415" transparent="1" zPosition="1" />
+</screen>
